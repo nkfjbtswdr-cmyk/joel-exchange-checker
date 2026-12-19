@@ -1,13 +1,15 @@
-JOEL EXCHANGE CHECKER — versión visual 2
+JOEL EXCHANGE CHECKER — versión 2.1 demo
 
-Archivos para GitHub Pages:
-- index.html
-- manifest.webmanifest
+Archivos:
+- index.html: página web adaptable a iPhone.
+- manifest.webmanifest: configuración para añadir a la pantalla de inicio.
 
-Para actualizar el sitio:
-1. Abre el repositorio en GitHub.
-2. Sube estos dos archivos a la raíz, reemplazando los anteriores.
-3. Confirma los cambios en la rama main.
-4. Espera a que GitHub Pages publique la actualización.
+ACTUALIZACIÓN EN GITHUB:
+1. Abre tu repositorio en GitHub.
+2. Entra en Add file > Upload files.
+3. Sube index.html y manifest.webmanifest nuevos y acepta reemplazar los existentes.
+4. Selecciona Commit directly to main y pulsa Commit changes.
+5. Abre la URL de GitHub Pages y recarga Safari.
 
-Esta es únicamente una demo visual. No inicia sesión en Epic Games, no verifica cuentas y no valida ni canjea Exchange Codes. No añadas contraseñas, tokens ni secretos al repositorio.
+IMPORTANTE:
+Esta es una demo visual. No inicia sesión en Epic, no comprueba cuentas ni valida códigos. La conexión real requiere una integración OAuth oficial autorizada y un backend seguro. No añadas contraseñas, tokens ni secretos a este repositorio público.

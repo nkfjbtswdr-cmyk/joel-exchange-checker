@@ -1,95 +1,15 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080d1b">
-  <meta name="description" content="JOEL EXCHANGE CHECKER — demo visual para iPhone.">
-  <link rel="manifest" href="manifest.webmanifest">
-  <title>JOEL EXCHANGE CHECKER</title>
-  <style>
-    :root{color-scheme:dark;--bg:#080d1b;--panel:#111a30;--cyan:#36d9ff;--blue:#477bff;--muted:#9aabc9;--white:#f4f8ff}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#1b3972 0,transparent 48%),linear-gradient(160deg,#080d1b,#0b1021 65%,#080d1b);color:var(--white);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    .wrap{width:min(100% - 32px,520px);margin:0 auto;padding:30px 0 calc(32px + env(safe-area-inset-bottom))}
-    header{text-align:center;padding:24px 12px 28px}
-    .mark{width:74px;height:74px;margin:0 auto 17px;border:1px solid #58ddff88;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#173b72,#10182c);box-shadow:0 0 34px #26bfff33;transform:rotate(-4deg)}
-    .mark span{font-size:30px;font-weight:950;letter-spacing:-3px;color:var(--cyan);transform:rotate(4deg)}
-    .eyebrow{font-size:11px;letter-spacing:3px;color:var(--cyan);font-weight:800}
-    h1{font-size:clamp(25px,7vw,34px);line-height:1.04;letter-spacing:-1.3px;margin:9px 0 8px;font-weight:950}
-    h1 em{font-style:normal;color:var(--cyan)}
-    .sub{color:var(--muted);font-size:13px;margin:0}
-    .card{background:linear-gradient(145deg,#17233d,#10182b);border:1px solid #ffffff16;border-radius:22px;padding:20px;box-shadow:0 18px 50px #0005;margin:12px 0}
-    .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-    h2{font-size:15px;margin:0;font-weight:800}
-    .pill{font-size:10px;font-weight:800;letter-spacing:1px;color:#ffd782;background:#8b5a142e;border:1px solid #ffcf6a55;border-radius:30px;padding:7px 10px}
-    .status{display:flex;align-items:center;gap:12px;padding:14px;border-radius:15px;background:#0b1427;border:1px solid #ffffff12}
-    .dot{width:10px;height:10px;border-radius:50%;background:#ffc65c;box-shadow:0 0 12px #ffc65c88;flex:none}
-    .status strong{display:block;font-size:13px}
-    .status small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
-    .actions{display:grid;gap:10px;margin-top:16px}
-    button{width:100%;border:0;border-radius:14px;padding:15px 16px;font:800 13px system-ui;letter-spacing:.3px;cursor:pointer}
-    .primary{color:#06101e;background:linear-gradient(100deg,#43e2ff,#4b8cff);box-shadow:0 8px 24px #258cff40}
-    .secondary{color:#eaf4ff;background:#ffffff0b;border:1px solid #ffffff20}
-    button:active{transform:scale(.99)}
-    .note{font-size:11px;line-height:1.55;color:var(--muted);margin:14px 2px 0}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .tile{padding:14px;border-radius:15px;background:#0b1427;border:1px solid #ffffff12}
-    .tile b{display:block;font-size:12px;margin-bottom:5px}
-    .tile span{font-size:10px;color:var(--muted)}
-    .tile .ico{font-size:18px;margin-bottom:9px}
-    footer{text-align:center;color:#7183a5;font-size:10px;line-height:1.6;padding:14px 20px}
-    .toast{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#132d4c;border:1px solid #36d9ff55;color:#c9f5ff;font-size:12px}
-    @media(min-width:480px){.wrap{padding-top:46px}}
-  </style>
-</head>
-<body>
-  <main class="wrap">
-    <header>
-      <div class="mark" aria-hidden="true"><span>JX</span></div>
-      <div class="eyebrow">JOEL PROJECT</div>
-      <h1>EXCHANGE <em>CHECKER</em></h1>
-      <p class="sub">Tu panel de control · edición iPhone</p>
-    </header>
-
-    <section class="card" aria-labelledby="panel-title">
-      <div class="card-head">
-        <h2 id="panel-title">Panel principal</h2>
-        <span class="pill">MODO DEMO</span>
-      </div>
-      <div class="status">
-        <span class="dot" aria-hidden="true"></span>
-        <div><strong>Demo visual activa</strong><small>No hay conexión con servicios de Epic Games.</small></div>
-      </div>
-      <div class="actions">
-        <button class="primary" id="connect">CONECTAR CUENTA · PRÓXIMAMENTE</button>
-        <button class="secondary" id="refresh">ACTUALIZAR ESTADO</button>
-      </div>
-      <div class="toast" id="toast" role="status" aria-live="polite"></div>
-      <p class="note">La conexión oficial con Epic Games no está configurada en esta demo. Nunca introduzcas aquí tu contraseña, códigos de verificación ni códigos de intercambio.</p>
-    </section>
-
-    <section class="card">
-      <div class="card-head"><h2>Centro de estado</h2><span class="pill">LOCAL</span></div>
-      <div class="grid">
-        <div class="tile"><div class="ico">🛡️</div><b>Privacidad</b><span>No se solicitan credenciales</span></div>
-        <div class="tile"><div class="ico">📱</div><b>Dispositivo</b><span>Optimizado para iPhone</span></div>
-        <div class="tile"><div class="ico">⚡</div><b>Interfaz</b><span>Lista para usar</span></div>
-        <div class="tile"><div class="ico">🔒</div><b>Verificación</b><span>Función no disponible</span></div>
-      </div>
-    </section>
-    <footer>JOEL EXCHANGE CHECKER · DEMO NO OFICIAL<br>Sin afiliación con Epic Games. No valida ni canjea códigos.</footer>
-  </main>
-  <script>
-    const toast = document.getElementById('toast');
-    document.getElementById('connect').addEventListener('click', () => {
-      toast.textContent = 'La conexión oficial todavía no está configurada. No introduzcas tus datos en esta demo.';
-      toast.style.display = 'block';
-    });
-    document.getElementById('refresh').addEventListener('click', () => {
-      toast.textContent = 'Estado actualizado: demo visual activa. No se ha consultado ninguna cuenta ni código.';
-      toast.style.display = 'block';
-    });
-  </script>
-</body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050b1b"><meta name="description" content="JOEL EXCHANGE CHECKER — demo visual para gestionar tu experiencia Fortnite de forma segura."><link rel="manifest" href="manifest.webmanifest"><title>JOEL EXCHANGE CHECKER</title>
+<style>
+:root{color-scheme:dark;--bg:#050916;--panel:#0b1530;--line:#173d82;--blue:#168bff;--cyan:#23d9ff;--muted:#a9bad5;--green:#25df91;--gold:#ffd34e}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#123b88 0,transparent 45%),linear-gradient(150deg,#030713,#07132c 55%,#020611);color:#f5f8ff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}.wrap{max-width:1120px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid #163b7b;padding:12px 0 20px}.brand{display:flex;align-items:center;gap:12px}.mark{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-weight:1000;font-style:italic;font-size:24px;color:white;background:linear-gradient(145deg,#35dfff,#0755ff 60%,#151b55);box-shadow:0 0 24px #087eff88;border:1px solid #69dcff}.brand h1{font-size:clamp(17px,3vw,25px);margin:0;letter-spacing:.5px}.brand small{color:#8edfff;letter-spacing:2px}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button,.btn{border:1px solid #2356a0;background:#0b1c3e;color:#eaf5ff;border-radius:12px;padding:11px 15px;font-weight:700;cursor:pointer}.nav button.active,.btn.primary{background:linear-gradient(100deg,#075be8,#08b9f4);border-color:#52dfff;box-shadow:0 0 18px #078dff55}.hero{padding:42px 0 24px;display:grid;grid-template-columns:1.35fr .65fr;gap:18px}.panel{background:linear-gradient(145deg,#0d1c3bdf,#071126f2);border:1px solid #1b4e9b;border-radius:20px;padding:22px;box-shadow:0 10px 34px #00133b88,inset 0 0 25px #0a3b7c22}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:2px}.hero h2{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:12px 0}.hero p,.muted{color:var(--muted);line-height:1.6}.glow{color:#65dfff;text-shadow:0 0 18px #078bff}.status{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #18345f}.dot{width:10px;height:10px;border-radius:50%;background:#ffbf47;box-shadow:0 0 12px #ffbf47}.status:last-child{border:0}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:12px 0 30px}.tile{min-height:135px}.tile h3{margin:8px 0}.ico{font-size:26px}.section{display:none}.section.show{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.field{width:100%;padding:14px;border:1px solid #28569a;border-radius:12px;background:#030a19;color:white;font:inherit;margin:10px 0}.notice{border-left:3px solid var(--gold);padding:12px 14px;background:#2c260f66;color:#ffe9a7;border-radius:8px;line-height:1.5}.result{padding:16px;border:1px dashed #2b65ad;border-radius:12px;color:#c7d7f0;margin-top:12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row .btn{flex:1}.history-item{padding:13px 0;border-bottom:1px solid #1b3156;color:#c5d6ef}footer{text-align:center;color:#8398b9;border-top:1px solid #18345f;padding:22px 0;margin-top:35px;font-size:13px}button:focus-visible,input:focus-visible{outline:2px solid #65dfff;outline-offset:3px}@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:24px}.tiles{grid-template-columns:1fr}.wrap{padding:14px}.nav{width:100%}.nav button{flex:1;padding:10px 8px}}
+</style></head>
+<body><main class="wrap"><header class="top"><div class="brand"><div class="mark">JX</div><div><h1>JOEL EXCHANGE CHECKER</h1><small>FORTNITE • PANEL DE CUENTA</small></div></div><nav class="nav" aria-label="Navegación"><button class="active" data-tab="home">Inicio</button><button data-tab="verify">Verificar</button><button data-tab="history">Historial</button><button data-tab="settings">Ajustes</button></nav></header>
+<section id="home" class="section show"><div class="hero"><article class="panel"><div class="eyebrow">TU PANEL DE CONTROL</div><h2>Juega con más <span class="glow">confianza.</span></h2><p>Un espacio visual para consultar el estado de tu proyecto y acceder a las opciones de tu cuenta. Esta versión es una demo: no se conecta a Epic ni valida códigos.</p><div class="row"><button class="btn primary" data-go="verify">Abrir verificación segura</button><button class="btn" data-go="history">Ver actividad</button></div></article><aside class="panel"><div class="eyebrow">ESTADO DEL PROYECTO</div><div class="status"><span class="dot"></span><div><b>Demo visual</b><div class="muted">Funcionando en este dispositivo</div></div></div><div class="status"><span class="dot"></span><div><b>Epic Games</b><div class="muted">Conexión oficial pendiente</div></div></div><div class="status"><span class="dot"></span><div><b>Verificación real</b><div class="muted">No disponible en esta demo</div></div></div></aside></div><div class="tiles"><article class="panel tile"><div class="ico">🛡️</div><h3>Privacidad primero</h3><p class="muted">Nunca escribas tu contraseña, token ni códigos privados aquí.</p></article><article class="panel tile"><div class="ico">📈</div><h3>Tu actividad</h3><p class="muted">Consulta las secciones de la demo sin enviar datos a ningún servidor.</p></article><article class="panel tile"><div class="ico">⚡</div><h3>Diseño renovado</h3><p class="muted">Interfaz adaptable a iPhone con navegación y animaciones suaves.</p></article></div></section>
+<section id="verify" class="section"><article class="panel"><div class="eyebrow">VERIFICACIÓN SEGURA</div><h2>Conexión de cuenta</h2><p class="muted">La conexión real solo debe hacerse mediante la página oficial de Epic Games y una integración autorizada. Este botón es demostrativo y no inicia sesión.</p><button class="btn primary" id="epic">Conectar con Epic Games</button><div class="result" id="epic-result" aria-live="polite">Estado: integración oficial todavía no configurada.</div><div class="notice" style="margin-top:16px">No compartas códigos de intercambio, contraseñas ni datos de acceso. Esta demo no comprueba cuentas ni códigos de terceros.</div></article></section>
+<section id="history" class="section"><article class="panel"><div class="eyebrow">ACTIVIDAD</div><h2>Historial</h2><p class="muted">Todavía no hay actividad real. Las acciones de esta demo no se guardan ni se envían.</p><div class="history-item">✦ Proyecto publicado en GitHub Pages — completado por el usuario</div><div class="history-item">✦ Interfaz v2 — demo visual</div></article></section>
+<section id="settings" class="section"><article class="panel"><div class="eyebrow">PREFERENCIAS</div><h2>Ajustes</h2><p class="muted">Versión: 2.1 demo · Idioma: Español · Plataforma: iPhone / Web</p><div class="notice">Para activar inicio de sesión real se necesita configurar OAuth oficial con Epic y un servidor seguro. Nunca coloques secretos de OAuth dentro de GitHub Pages o archivos HTML públicos.</div></article></section>
+<footer>JOEL EXCHANGE CHECKER · Demo comunitaria no afiliada a Epic Games. Fortnite y Epic Games son marcas de sus respectivos propietarios.</footer></main>
+<script>const tabs=[...document.querySelectorAll('[data-tab]')];function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('show',s.id===id));tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.tab)));document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));document.getElementById('epic').addEventListener('click',()=>{document.getElementById('epic-result').textContent='Integración pendiente: todavía no se ha configurado OAuth oficial. No se han solicitado ni enviado datos.'});</script>
+</body></html>

@@ -1,9 +1,1 @@
-{
-  "name": "JOEL EXCHANGE CHECKER",
-  "short_name": "JOEL CHECKER",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#080d1b",
-  "theme_color": "#080d1b",
-  "description": "Demo visual para iPhone."
-}
+{"name":"JOEL EXCHANGE CHECKER","short_name":"JOEL CHECKER","start_url":"./index.html","display":"standalone","background_color":"#050916","theme_color":"#050b1b","icons":[]}
