@@ -1,10 +1,13 @@
-JOEL EXCHANGE CHECKER — iPhone web demo
+JOEL EXCHANGE CHECKER — versión visual 2
 
-This is a static visual demo. It does not authenticate with Epic Games, validate Exchange Codes, or connect/disconnect a real account.
+Archivos para GitHub Pages:
+- index.html
+- manifest.webmanifest
 
-To use on iPhone:
-1. The files must be hosted on an HTTPS website.
-2. Open the hosted index.html URL in Safari.
-3. Tap Share, then Add to Home Screen.
+Para actualizar el sitio:
+1. Abre el repositorio en GitHub.
+2. Sube estos dos archivos a la raíz, reemplazando los anteriores.
+3. Confirma los cambios en la rama main.
+4. Espera a que GitHub Pages publique la actualización.
 
-This ZIP alone cannot be installed as an iPhone app. A real Epic Games integration requires an approved OAuth implementation and secure server-side handling where applicable. Never place a confidential client secret in browser JavaScript.
+Esta es únicamente una demo visual. No inicia sesión en Epic Games, no verifica cuentas y no valida ni canjea Exchange Codes. No añadas contraseñas, tokens ni secretos al repositorio.
